@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Uploaded files
+uploads/
+
+# Log files
+*.log
+.env.*
+!.env.example
+*.key
+*.zip
+*_backup.sql

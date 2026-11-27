@@ -1,0 +1,10 @@
+LAYOUT: 65 / 65 issues: []
+TEACHER EDITOR: 320 PASS tabs, persistence, save, AI proposal, native modal, invalid field
+TEACHER EDITOR: 768 PASS tabs, persistence, save, AI proposal, native modal, invalid field
+TEACHER EDITOR: 1440 PASS tabs, persistence, save, AI proposal, native modal, invalid field
+STUDENT EXERCISE: 320 PASS original grade, AI, remedial grade
+STUDENT EXERCISE: 1440 PASS original grade, AI, remedial grade
+TEACHER QUESTION: 320 PASS AI to native question editor
+TEACHER QUESTION: 1440 PASS AI to native question editor
+COURSE: PASS quick-create modal, overflow, original deletion confirmation
+CONFIRM: PASS cancel/accept native dialogs

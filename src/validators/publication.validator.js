@@ -1,0 +1,6 @@
+const {normalize,QuestionError}=require('./question.validator');
+class PublicationError extends Error{constructor(status,message,data){super(message);this.status=status;this.data=data;}}
+function validatePublicationBody(req,res,next){const b=req.body;if((b!==undefined&&b!==null&&(typeof b!=='object'||Array.isArray(b)||Object.keys(b).length))||Number(req.headers['content-length']||0)>0&&b===undefined)return res.status(400).json({success:false,message:'لا تُرسل حقولاً إضافية في طلب النشر.'});next();}
+function basicValid(l){const d=l.lesson_date;if(typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d)||Number(d.slice(0,4))<1000)return false;const date=new Date(d+'T00:00:00Z');return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===d&&typeof l.title==='string'&&!!l.title.trim()&&Array.from(l.title.trim()).length<=200;}
+function questionValid(q){try{const options=Buffer.isBuffer(q.options)?JSON.parse(q.options.toString('utf8')):typeof q.options==='string'?JSON.parse(q.options):q.options;normalize({...q,options});return true;}catch(e){if(e instanceof QuestionError||e instanceof SyntaxError)return false;throw e;}}
+module.exports={PublicationError,validatePublicationBody,basicValid,questionValid};

@@ -1,0 +1,5 @@
+'use strict';
+const service=require('../services/ai/teacher-ai.service');
+const {AIError}=require('../utils/ai-error');const {PDFTextError}=require('../services/ai/teacher-ai-pdf.service');
+function handle(kind){return async(req,res)=>{res.set('Cache-Control','no-store');try{if(!req.is('application/json')||Object.keys(req.query||{}).length)throw new AIError('AI_INPUT');const data=await service.getTeacherAI().generate(req.user,kind,kind==='lesson'?req.lessonId:req.exerciseId,req.body);res.json({success:true,data});}catch(e){if(e instanceof AIError||e instanceof service.TeacherAIError||e instanceof PDFTextError)return res.status(e.status).json({success:false,code:e.code,message:e.message});if([404,409].includes(e.status))return res.status(e.status).json({success:false,code:'AI_TEACHER_NOT_AVAILABLE',message:'الدرس أو التدريب أو الملف غير متاح.'});return res.status(503).json({success:false,code:'AI_PROVIDER',message:'تعذر إكمال المعالجة. حاول لاحقا.'});}};}
+module.exports={lesson:handle('lesson'),questions:handle('questions')};

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>تقدمي الدراسي | منصة تعز التعليمية</title>
+<link href="/css/main.css" rel="stylesheet"/><link href="/css/student.css" rel="stylesheet"/><link href="/css/student-progress.css" rel="stylesheet"/>
+<script defer="" src="/js/interactive-ui.js"></script><script defer="" src="/js/api.js"></script><script defer="" src="/js/session.js"></script><script defer="" src="/js/student-progress-store.js"></script><script defer="" src="/js/student-progress-page.js"></script>
+<link href="/css/modern-ui.css" rel="stylesheet"/><script defer="True" src="/js/modern-ui.js"></script><link href="/css/interactive-ui.css" rel="stylesheet"/></head>
+<body data-view="student-progress"><a class="ui-skip" href="#main-content">انتقل إلى المحتوى</a>
+<header class="site-header"><div class="student-wrap header-inner"><a class="brand" href="/student/"><span aria-hidden="true" class="brand-mark">ت</span> منصة تعز التعليمية</a><span class="tagline">بوابة الطالب</span></div></header>
+<main class="student-wrap student-main" data-role="student" id="main-content" tabindex="-1">
+<p id="session-status" role="status">جاري التحقق من تسجيل الدخول...</p>
+<button class="button secondary" hidden="" id="retry-session" type="button">إعادة المحاولة</button>
+<div hidden="" id="session-content">
+<div class="student-dashboard">
+<aside class="student-sidebar" id="student-sidebar">
+<div class="sidebar-head"><strong>بوابة الطالب</strong><button aria-controls="student-nav" aria-expanded="false" class="menu-toggle" id="menu-toggle" type="button">القائمة ☰</button></div>
+<nav aria-label="القائمة الرئيسية" id="student-nav"><a href="/student/">الرئيسية</a><a href="/student/#courses-heading">مقرراتي</a><a aria-current="page" href="/student/progress.html">تقدمي</a><a href="/student/#account">حسابي</a><button id="logout" type="button">تسجيل الخروج</button></nav>
+<p class="message" hidden="" id="logout-message" role="status"></p>
+</aside>
+<div class="student-workspace">
+<section class="student-welcome"><p class="eyebrow">مساحتي التعليمية · تقدم محلي</p><h1>تقدمي الدراسي</h1><p><strong id="user-name"></strong> <span class="muted small" id="user-details"></span></p><p class="welcome-note">تُحفظ نتائجك في هذا المتصفح فقط، ولا تُرسل إلى المدرسة. يتطلب عرضها تسجيل الدخول والاتصال بالخادم للتحقق من المحتوى المنشور.</p></section>
+<div class="student-section-head"><h2>ملخص الإنجاز</h2><button class="button secondary" id="refresh-progress" type="button">تحديث التقدم</button></div>
+<p class="muted" id="progress-status" role="status"></p>
+<div hidden="" id="progress-content">
+<section aria-label="مؤشرات تقدم الطالب" class="progress-stats">
+<div class="student-stat"><span>الدروس المنجزة</span><strong id="p-lessons">—</strong></div>
+<div class="student-stat"><span>الدروس التي فتحتها</span><strong id="p-opened">—</strong></div>
+<div class="student-stat"><span>التدريبات المكتملة</span><strong id="p-exercises">—</strong></div>
+<div class="student-stat"><span>متوسط آخر نتائج التدريبات الحالية</span><strong id="p-average">—</strong></div>
+<div class="student-stat"><span>المحاولات المحفوظة</span><strong id="p-attempts">—</strong></div>
+<div class="student-stat"><span>نجاح التدريبات العلاجية</span><strong id="p-remedial">—</strong><span id="p-simulated"></span></div>
+</section>
+<p class="muted small" id="p-last"></p>
+<div aria-label="تفاصيل التقدم" class="ui-tabs" data-ui-tabs="progress"></div><div class="ui-tab-pane" data-ui-label="الإنجاز حسب المادة" data-ui-pane="progress" id="ui-progress-panel-0"><section class="panel progress-panel"><h2>الإنجاز حسب المادة</h2><div id="progress-subjects"></div><p class="muted small">يُحسب الإنجاز بعد إكمال جميع التدريبات المنشورة بإصداراتها الحالية، دون اشتراط درجة نجاح. وإذا لم يكن للدرس تدريبات منشورة فيمكنك تحديده كمنجز يدوياً.</p></section></div>
+<div class="ui-tab-pane" data-ui-label="سجل المحاولات" data-ui-pane="progress" id="ui-progress-panel-1"><section class="panel progress-panel"><div class="student-section-head"><h2>سجل المحاولات</h2><span class="muted small" id="history-range"></span></div><div id="progress-history"></div><div class="progress-pagination"><button class="button secondary" id="history-prev" type="button">السابق</button><button class="button secondary" id="history-next" type="button">التالي</button></div><p class="muted small">نتائج التدريب العلاجي مستقلة عن الدرجة الأصلية. يحتفظ السجل بالمحاولات السابقة حتى بعد تحديث الدرس أو إلغاء نشره.</p></section></div>
+<p class="muted small">بيانات هذا الجهاز ليست سجلاً رسمياً للدرجات. قد تُفقد إذا مسحت بيانات الموقع أو أزلت ملف تعريف المتصفح.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="site-footer">منصة تعز التعليمية · النموذج الأولي MVP</footer>
+</body></html>

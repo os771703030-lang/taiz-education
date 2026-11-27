@@ -1,0 +1,11 @@
+/* Separate role portals; local assets only. */
+body[data-auth-role=teacher]{--primary:#1d4ed8;--primary-dark:#1e40af;--soft:#eff6ff}
+body[data-auth-role=student]{--primary:#0f766e;--primary-dark:#115e59;--soft:#e0f2f1}
+body[data-auth-role] .auth-panel{border-block-start:4px solid var(--primary);background:linear-gradient(180deg,var(--soft) 0,#fff 150px)}
+.portal-heading{display:flex;align-items:center;gap:12px;color:var(--primary-dark);font-weight:700;margin-block:4px 14px}
+.portal-symbol{display:grid;place-items:center;width:54px;height:54px;flex:none;border-radius:16px;background:var(--soft);color:var(--primary-dark);box-shadow:inset 0 0 0 1px currentColor}
+.portal-symbol svg{width:30px;height:30px}.portal-switch{text-align:center;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-size:.88rem;color:var(--muted)}
+.portal-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:20px 6px}.portal-choice{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 8px;text-align:center;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--primary-dark);text-decoration:none;min-width:0;transition:transform .18s ease,box-shadow .18s ease}.portal-choice.teacher{--primary-dark:#1e40af;--soft:#eff6ff}.portal-choice:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.portal-choice span:last-child{font-size:.85rem;color:var(--muted)}
+body[data-auth-role=teacher] #register-form #school-status{grid-column:1/-1}body[data-auth-role] .auth-panel h1{margin-block:0 6px}
+@media(max-width:420px){.portal-choice{padding:16px 8px}.portal-symbol{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){.portal-choice{transition:none}.portal-choice:hover{transform:none}}

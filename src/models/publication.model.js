@@ -1,0 +1,11 @@
+const scope='school_id=CAST(? AS UNSIGNED) AND teacher_id=CAST(? AS UNSIGNED) AND lesson_id=CAST(? AS UNSIGNED)';
+const args=(u,id)=>[u.school_id,u.user_id,id];
+const childArgs=(u,id)=>[u.school_id,id];
+const childScope='school_id=CAST(? AS UNSIGNED) AND lesson_id=CAST(? AS UNSIGNED)';
+async function lesson(db,u,id){const [r]=await db.execute(`SELECT CAST(lesson_id AS CHAR) AS lesson_id, title,body,grade_name,CAST(subject_id AS CHAR) AS subject_id,status,DATE_FORMAT(lesson_date,'%Y-%m-%d') AS lesson_date,DATE_FORMAT(published_at,'%Y-%m-%d %H:%i:%s') AS published_at FROM lessons WHERE ${scope} FOR UPDATE`,args(u,id));return r[0]||null;}
+async function courseValid(db,u,l){const [r]=await db.execute(`SELECT 1 FROM courses c WHERE c.school_id=CAST(? AS UNSIGNED) AND c.grade_name=? AND c.subject_id=CAST(? AS UNSIGNED) AND EXISTS (SELECT 1 FROM school_classes sc WHERE sc.school_id=c.school_id AND sc.grade_name=c.grade_name)`,[u.school_id,l.grade_name,l.subject_id]);return r.length>0;}
+async function files(db,u,id){const [r]=await db.execute(`SELECT CAST(file_id AS CHAR) AS file_id,storage_path,CAST(size_bytes AS CHAR) AS size_bytes FROM lesson_files WHERE ${childScope} ORDER BY file_id FOR UPDATE`,childArgs(u,id));return r;}
+async function exercises(db,u,id){const [r]=await db.execute(`SELECT CAST(exercise_id AS CHAR) AS exercise_id,title,status FROM exercises WHERE ${childScope} ORDER BY exercise_id FOR UPDATE`,childArgs(u,id));return r;}
+async function questions(db,u,id){const [r]=await db.execute(`SELECT CAST(q.question_id AS CHAR) AS question_id,CAST(q.exercise_id AS CHAR) AS exercise_id,q.question_text,q.question_type,q.options,q.correct_answer,q.explanation,q.concept FROM exercise_questions q JOIN exercises e ON e.school_id=q.school_id AND e.exercise_id=q.exercise_id WHERE e.school_id=CAST(? AS UNSIGNED) AND e.lesson_id=CAST(? AS UNSIGNED) ORDER BY q.exercise_id,q.question_id FOR UPDATE`,childArgs(u,id));return r;}
+async function setState(db,u,id,publish){const state=publish?'published':'draft';await db.execute(`UPDATE exercises SET status=? WHERE ${childScope}`,[state,...childArgs(u,id)]);await db.execute(`UPDATE lessons SET status=?,published_at=${publish?'NOW()':'NULL'} WHERE ${scope}`,[state,...args(u,id)]);return lesson(db,u,id);}
+module.exports={lesson,courseValid,files,exercises,questions,setState};

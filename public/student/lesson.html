@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>الدرس | منصة تعز التعليمية</title>
+<link href="/css/main.css" rel="stylesheet"/><link href="/css/student.css" rel="stylesheet"/>
+<link href="/css/student-lesson.css" rel="stylesheet"/>
+<script defer="" src="/js/interactive-ui.js"></script><script defer="" src="/js/api.js"></script><script defer="" src="/js/session.js"></script><script defer="" src="/js/student-progress-store.js"></script><script defer="" src="/js/student-progress.js"></script><script defer="" src="/js/student-files.js"></script><script defer="" src="/js/student-exercises.js"></script><script defer="" src="/js/student-lesson.js"></script>
+<link href="/css/modern-ui.css" rel="stylesheet"/><script defer="True" src="/js/modern-ui.js"></script><link href="/css/interactive-ui.css" rel="stylesheet"/></head>
+<body data-view="student-lesson"><a class="ui-skip" href="#main-content">انتقل إلى المحتوى</a>
+<header class="site-header"><div class="student-wrap header-inner"><a class="brand" href="/student/"><span aria-hidden="true" class="brand-mark">ت</span> منصة تعز التعليمية</a><span class="tagline">بوابة الطالب</span></div></header>
+<main class="student-wrap student-main" data-role="student" id="main-content" tabindex="-1">
+<p id="session-status" role="status">جاري التحقق من تسجيل الدخول...</p>
+<button class="button secondary" hidden="" id="retry-session" type="button">إعادة المحاولة</button>
+<div hidden="" id="session-content">
+<div class="student-dashboard">
+<aside class="student-sidebar" id="student-sidebar">
+<div class="sidebar-head"><strong>بوابة الطالب</strong><button aria-controls="student-nav" aria-expanded="false" class="menu-toggle" id="menu-toggle" type="button">القائمة ☰</button></div>
+<nav aria-label="القائمة الرئيسية" id="student-nav">
+<a href="/student/">الرئيسية</a><a aria-current="true" href="/student/#courses-heading">مقرراتي</a>
+<a href="/student/progress.html">تقدمي</a>
+<a href="/student/#account">حسابي</a><button id="logout" type="button">تسجيل الخروج</button>
+</nav>
+<p class="message" hidden="" id="logout-message" role="status"></p>
+</aside>
+<div class="student-workspace">
+<section class="panel student-account-strip"><strong id="user-name"></strong><span class="muted small" id="user-details"></span></section>
+<div class="student-section-head"><a class="button secondary" href="/student/#courses-heading" id="back-course">العودة إلى مقرراتي</a><button class="button secondary" id="refresh-lesson" type="button">تحديث الدرس</button></div>
+<section aria-busy="false" id="lesson-region">
+<p aria-live="polite" class="muted" id="lesson-status" role="status">جاري تحميل الدرس...</p>
+<button class="button secondary" hidden="" id="retry-lesson" type="button">إعادة المحاولة</button>
+<div hidden="" id="lesson-content">
+<section aria-labelledby="lesson-heading" class="student-welcome"><p class="eyebrow" id="lesson-breadcrumb"></p><h1 id="lesson-heading"></h1><p class="muted" id="lesson-teacher"></p><p class="muted small" id="lesson-date"></p></section>
+<section class="panel" hidden="" id="local-lesson-progress"><h2>تقدمي في الدرس</h2><p class="muted" id="local-lesson-status" role="status"></p><button class="button primary" hidden="" id="mark-lesson-done" type="button">تحديد الدرس كمنجز</button></section>
+<div aria-label="محتوى الدرس" class="lesson-tabs" role="tablist">
+<button aria-controls="panel-content" aria-selected="true" id="tab-content" role="tab" type="button">الشرح</button>
+<button aria-controls="panel-files" aria-selected="false" id="tab-files" role="tab" tabindex="-1" type="button">الملفات</button>
+<button aria-controls="panel-exercises" aria-selected="false" id="tab-exercises" role="tab" tabindex="-1" type="button">التدريبات</button>
+</div>
+<section aria-labelledby="tab-content" class="panel lesson-reading" id="panel-content" role="tabpanel" tabindex="0"><h2>شرح الدرس</h2><div class="lesson-body" id="lesson-body"></div><p class="muted" hidden="" id="body-empty"></p><button class="button primary" hidden="" id="go-files" type="button">الانتقال إلى الملفات التعليمية</button></section>
+<section aria-labelledby="tab-files" class="panel student-files" hidden="" id="panel-files" role="tabpanel" tabindex="0">
+<div class="student-section-head"><h2>الملفات التعليمية <span class="muted small" id="file-count"></span></h2><button class="button secondary" id="refresh-files" type="button">تحديث الملفات</button></div>
+<p aria-live="polite" class="muted" id="file-note" role="status"></p><button class="button secondary" hidden="" id="retry-files" type="button">إعادة المحاولة</button>
+<div class="student-file-list" id="student-file-list"></div>
+<p class="muted small">يمكنك تنزيل الملفات وفتحها لاحقاً بتطبيق مناسب على جهازك.</p>
+</section>
+<section aria-labelledby="tab-exercises" class="panel student-exercises" hidden="" id="panel-exercises" role="tabpanel" tabindex="0">
+<div class="student-section-head"><h2>التدريبات التعليمية <span class="muted small" id="exercise-count"></span></h2><button class="button secondary" id="refresh-exercises" type="button">تحديث التدريبات</button></div>
+<p aria-live="polite" class="muted" id="exercise-note" role="status"></p><button class="button secondary" hidden="" id="retry-exercises" type="button">إعادة المحاولة</button>
+<div class="student-exercise-list" id="student-exercise-list"></div>
+</section>
+<nav aria-label="التنقل بين الدروس" class="panel lesson-navigation">
+<p class="muted" id="lesson-position" role="status"></p>
+<div class="lesson-nav-links"><a aria-disabled="true" class="button secondary" id="previous-lesson">الدرس السابق</a><a aria-disabled="true" class="button primary" id="next-lesson">الدرس التالي</a></div>
+<button class="button secondary" hidden="" id="retry-navigation" type="button">إعادة تحميل ترتيب الدروس</button>
+</nav>
+</div>
+</section>
+</div>
+</div>
+</div>
+<dialog aria-labelledby="file-preview-title" class="student-file-dialog" id="student-file-dialog">
+<div class="student-section-head"><h2 id="file-preview-title"></h2><button class="button secondary" id="close-file-preview" type="button">إغلاق</button></div>
+<p aria-live="polite" class="muted" id="file-preview-status" role="status"></p>
+<div class="file-preview-media" id="file-preview-media"></div>
+<div class="student-file-actions"><div class="file-zoom" hidden="" id="file-zoom"><button aria-label="تصغير الصورة" class="button secondary" id="zoom-out" type="button">−</button><span aria-live="polite" id="zoom-level">100%</span><button aria-label="تكبير الصورة" class="button secondary" id="zoom-in" type="button">+</button></div><a class="button primary" id="preview-download" rel="noopener noreferrer" target="_blank">تنزيل الملف</a></div>
+</dialog>
+</main>
+<footer class="site-footer">منصة تعز التعليمية · النموذج الأولي MVP</footer>
+</body></html>

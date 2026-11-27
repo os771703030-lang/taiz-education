@@ -1,0 +1,217 @@
+Stage 9 - local test report
+Chromium isolated HTML/CSS + scripts, mock API, not HTTP/Express
+LAYOUT: 65 / 65 issues: []
+TEACHER EDITOR: 320 PASS tabs, persistence, save, AI proposal, native modal, invalid field
+TEACHER EDITOR: 768 PASS tabs, persistence, save, AI proposal, native modal, invalid field
+TEACHER EDITOR: 1440 PASS tabs, persistence, save, AI proposal, native modal, invalid field
+STUDENT EXERCISE: 320 PASS original grade, AI, remedial grade
+STUDENT EXERCISE: 1440 PASS original grade, AI, remedial grade
+TEACHER QUESTION: 320 PASS AI to native question editor
+TEACHER QUESTION: 1440 PASS AI to native question editor
+
+npm test (local substitutes for missing dotenv, mysql2/promise, express-validator; no database or live provider)
+
+> taiz-education@1.0.0 test
+> node tests/run-suite.js
+
+
+=== ai-provider.test.js  ===
+PASS AI 1/13: strict configuration and secret redaction
+PASS AI 2/13: disabled service performs no request
+PASS AI 3/13: mock is explicit and completely offline
+PASS AI 4/13: invalid prompts, schema, ID and input size rejected before quota
+PASS AI 5/13: Groq request, strict structured output, usage and privacy
+PASS AI 6/13: per-user daily quota
+PASS AI 7/13: global daily quota
+PASS AI 8/13: UTC reset and active reservation across midnight
+PASS AI 9/13: concurrent request protection
+PASS AI 10/13: timeout abort, no retry and reservation released
+PASS AI 11/13: HTTP and network error sanitization; no automatic retries
+PASS AI 12/13: malformed, truncated, oversized and schema-invalid outputs fail closed
+PASS AI 13/13: explicit retry after failure, with attempted requests counted
+AI OFFLINE RESULT: 13/13 PASS. No network calls or API credits used.
+
+=== ai-context-prompt.test.js --unit ===
+PASS CONTEXT T07: missing context preserved as null; no invented teacher explanation
+PASS CONTEXT T08: same template for science, mathematics and Arabic
+PASS CONTEXT T09: exact input budget, JSON escaping, safe truncation and oversized essential content rejection
+PASS CONTEXT T10: outbound whitelist removes identity, keys and nested extras
+PASS CONTEXT T11: untrusted lesson text is JSON data, not system instructions
+PASS CONTEXT T12: strict schema works with Mock and simulated Groq; both response statuses supported
+CONTEXT UNIT RESULT: 6/6 PASS (prompt/schema only).
+
+=== ai-analysis.test.js  ===
+PASS ANALYSIS T01: context, actual prompt builder and actual provider manager integration
+PASS ANALYSIS T02: extract analysis and retain complete response internally
+PASS ANALYSIS T03: context failures and invalid prompt rejected before provider call
+PASS ANALYSIS T04: insufficient context discards all generated educational fields
+PASS ANALYSIS T05: empty and schema-invalid analysis rejected
+PASS ANALYSIS T06: same prompt for science, mathematics and Arabic
+PASS ANALYSIS T07: one request contains all remediation fields; no second call
+PASS ANALYSIS T08: disabled, quota, HTTP error and timeout propagated without retries
+PASS ANALYSIS T09: explicit simulated metadata and actual provider usage
+PASS ANALYSIS T10: outbound whitelist and metadata exclude identity and credentials
+ANALYSIS RESULT: 10/10 PASS. No external API calls.
+
+=== ai-remedial.test.js  ===
+PASS REMEDIAL T01: actual analysis, prompt and provider integration
+PASS REMEDIAL T02: extract explanation and example
+PASS REMEDIAL T03: extract remedial question, options and hint
+PASS REMEDIAL T04: exactly four distinct option IDs and normalized nonempty texts
+PASS REMEDIAL T05: correct answer belongs to options
+PASS REMEDIAL T06: explicit display projection and separate grading key; no raw response
+PASS REMEDIAL T07: insufficient context discards generated fields
+PASS REMEDIAL T08: reject incomplete or inconsistent outputs; propagate context errors
+PASS REMEDIAL T09: one provider request for full remediation, no additional generation
+PASS REMEDIAL T10: same pipeline for three subjects; simulation is explicit
+REMEDIAL RESULT: 10/10 PASS. No external API calls.
+
+=== ai-validation.test.js  ===
+PASS VALIDATION T01: valid educational response and approved length limits
+PASS VALIDATION T02: missing and empty educational fields rejected
+PASS VALIDATION T03: all eight length bounds enforced without truncating output
+PASS VALIDATION T04: normalized identical original question rejected
+PASS VALIDATION T05: distinct option IDs and text; preserve signs and decimal points
+PASS VALIDATION T06: answer key must belong to options
+PASS VALIDATION T07: explicit answer disclosure rejected; incidental numerical cue permitted
+PASS VALIDATION T08: PII and credential indicators in educational text; ordinary equations allowed
+PASS VALIDATION T09: unsafe original context blocked before truncation, quota or provider
+PASS VALIDATION T10: obvious unsafe content, contact requests, active markup, links and secret indicators rejected
+PASS VALIDATION T11: obvious injection screened; updated prompt keeps content separate
+PASS VALIDATION T12: unsuccessful response discarded, no educational data exposed
+PASS VALIDATION T13: rejected output costs one attempt; no automatic retry
+PASS VALIDATION T14: real service pipeline with simulated transport for nine contexts and explicit Mock
+VALIDATION RESULT: 14/14 PASS. No external API calls. Heuristic checks only.
+
+=== ai-integration.test.js --unit ===
+PASS AI INTEGRATION T01: traditional grade unchanged; optional attempt failure does not break grading
+PASS AI INTEGRATION T02: signed random attempt and server-side answer binding
+PASS AI INTEGRATION T03: forged and malformed tokens rejected
+PASS AI INTEGRATION T04: user, school, class, grade, role and exercise isolation
+PASS AI INTEGRATION T05: correct answers are not eligible
+PASS AI INTEGRATION T06: question must be part of submitted wrong answers
+PASS AI INTEGRATION T07: expiry, capacity, cleanup and bounded wrong-answer storage
+PASS AI INTEGRATION T08: revalidate publication, version and scope even on cache hit
+PASS AI INTEGRATION T09: actual analysis, validation, Mock provider and remediation pipeline
+PASS AI INTEGRATION T10: cache saves quota and is invalidated by changed context
+PASS AI INTEGRATION T11: concurrent duplicate requests blocked before first await
+PASS AI INTEGRATION T12: private key retained in server memory; explicit immutable-by-copy projection
+PASS AI INTEGRATION T13: invalid output consumes one attempt, no retry, mid-request changes rejected
+PASS AI INTEGRATION T14: disabled AI leaves traditional grading available
+SKIP T15: actual HTTP/MariaDB requires project dependencies and local XAMPP.
+PASS AI INTEGRATION T16: external provider blocked; no invented default Mock content; sanitized failure and strict payload
+AI INTEGRATION RESULT: 15/15 PASS. Unit only; T15 not run. No external API calls.
+
+=== ai-student-ui.test.js  ===
+PASS AI UI T01: traditional result, score, teacher explanation, disabled AI
+PASS AI UI T02: only eligible wrong questions and valid attempt metadata
+PASS AI UI T03: exact POST payload, AI timeout and unchanged default timeout
+PASS AI UI T04: duplicate requests and filter changes during loading
+PASS AI UI T05: display fields, explicit simulation, reopen revalidates on server
+PASS AI UI T06: four selectable options and grading enabled after selection only
+PASS AI UI T07: hint toggles only on request, no extra network call
+PASS AI UI T08: insufficient context preserves traditional grade
+PASS AI UI T09: expiry, stale content, publication and authorization errors
+PASS AI UI T10: rate limit, timeout, malformed output, offline and no auto retry
+PASS AI UI T11: reset, restart, logout, navigation, expiry and stale response ignored
+PASS AI UI T12: safe text rendering, grading key rejection, no persistence, responsive assets
+AI STUDENT UI RESULT: 12/12 PASS. Simulated browser DOM and transport; no external API calls.
+
+=== ai-reassessment.test.js --unit ===
+PASS REASSESSMENT T01: correct remedial answer graded on server
+PASS REASSESSMENT T02: wrong answer and explanation returned
+PASS REASSESSMENT T03: invalid answers and extra fields rejected
+PASS REASSESSMENT T04: forged remediation ID rejected without changing valid grade
+PASS REASSESSMENT T05: user, school, class, grade, role, exercise and question isolation
+PASS REASSESSMENT T06: expired attempt rejected
+PASS REASSESSMENT T07: publication, version, scope and changed context rechecked on replay
+PASS REASSESSMENT T08: same answer returns immutable saved grade including after transient failure
+PASS REASSESSMENT T09: different answer rejected after finalization
+PASS REASSESSMENT T10: one lock shared by generation and grading
+PASS REASSESSMENT T11: generation projection never exposes grading key
+PASS REASSESSMENT T12: reassessment and replay work after generation quota consumed
+PASS REASSESSMENT T13: original grading remains unchanged
+PASS REASSESSMENT T14: UI submit, duplicate prevention, frozen choice, retry, saved result and re-open
+SKIP T15: real HTTP/MariaDB not available in unit mode.
+PASS REASSESSMENT T16: stale UI responses ignored; disabled and external provider blocked
+AI REASSESSMENT RESULT: 15/15 PASS. Unit only; T15 not run. No external API calls.
+
+=== ai-end-to-end.test.js --unit ===
+PASS DEMO T08: scoped service and exact context
+PASS DEMO T09: offline mock, candidate integrity and approval gate
+PASS DEMO T06: actual UI scripts with simulated DOM and transport
+DEMO UNIT RESULT: 3/3 PASS. Real HTTP/SQL not run.
+
+=== ai-human-review.test.js  ===
+PASS REVIEW T01: exact original candidate preserved; separately validated correction
+PASS REVIEW T02: rejected original, wrong candidate and changed correction blocked
+PASS REVIEW T03: provenance and corrected replay remain separate
+PASS REVIEW T04: corrected response replay, protected key and server reassessment without network
+HUMAN REVIEW RESULT: 4/4 PASS. No external API calls.
+
+=== ai-live-integration.test.js  ===
+PASS LIVE T01: explicit local synthetic opt-in, fail closed
+PASS LIVE T02: account, exercise, question and wrong-answer isolation
+PASS LIVE T03: changed context never sent to provider
+PASS LIVE T04: real Groq adapter with simulated HTTP; exact outbound context and cache
+PASS LIVE T05: live reassessment and immutable replay without provider call
+PASS LIVE T06: provider errors sanitized without fallback
+PASS LIVE T07: UI live warning and live grade acceptance
+AI LIVE INTEGRATION RESULT: 7/7 PASS. Simulated transport; no external API calls.
+
+=== ai-teacher.test.js --unit ===
+PASS TEACHER AI T01: strict input and five lesson tasks
+PASS TEACHER AI T02: Groq adapter and safe outbound projection for saved lesson
+PASS TEACHER AI T03: manual video transcript supported
+PASS TEACHER AI T04: actual local text PDF extraction, missing tool and bounded failure
+PASS TEACHER AI T05: PDF bound to same owned lesson
+PASS TEACHER AI T06: mixed question generation and private teacher review
+PASS TEACHER AI T07: invalid count, options, key, duplicate, dangerous output rejected
+PASS TEACHER AI T08: role, user and target isolation before database or network
+PASS TEACHER AI T09: strict synthetic source and input screening before provider
+PASS TEACHER AI T10: published and stale context rejected before returning content
+PASS TEACHER AI T11: disabled, non-opt-in and default Mock fail closed
+PASS TEACHER AI T12: concurrent generation, provider rate limit and no automatic retry
+PASS TEACHER AI T13: input and output budget checks
+PASS TEACHER AI T14: actual teacher UI script, review gate, PDF selection, no auto save and stale response
+SKIP T15: real HTTP/MariaDB requires local project dependencies.
+AI TEACHER RESULT: 14/14 PASS. No external API calls; PDF extraction real; browser DOM simulated.
+
+=== ai-general-local.test.js  ===
+PASS GENERAL 1: general access fails closed outside dedicated local synthetic environment
+PASS GENERAL 2: multiple accounts and wrong questions; signed attempt still isolated
+PASS GENERAL 3: dynamic math context, second account/question, cache and reassessment
+PASS GENERAL 4: obvious personal data screened before transport
+PASS GENERAL 5: teacher dynamic lesson and question generation with custom instructions
+PASS GENERAL 6: teacher ownership, school and draft gates retained
+PASS GENERAL 7: general PDF and transcript support
+PASS GENERAL 8: teacher revalidation after network response
+PASS GENERAL 9: shared daily quota across roles
+AI GENERAL LOCAL RESULT: 9/9 PASS. Simulated transport only.
+
+=== student-progress.test.js  ===
+PASS LOCAL PROGRESS 1: stable opaque partition, accounts, roles, school, class, database, recreated account, key rotation
+PASS LOCAL PROGRESS 2: catalog uses exact grading version, includes lessons without exercises, no private answer fields
+PASS LOCAL PROGRESS 3: whitelist and valid score, no raw answers, no AI token
+PASS LOCAL PROGRESS 4: latest current score, historical attempts and independent remedial grade
+PASS LOCAL PROGRESS 5: changed publication/versions invalidate completion without deleting history
+PASS LOCAL PROGRESS 6: all published exercises required; zero-question published exercise never falsely complete
+PASS LOCAL PROGRESS 7: empty progress, orphan remedial ignored, malformed catalog rejected
+LOCAL PROGRESS RESULT: 7/7 PASS. Pure logic and projection; real IndexedDB tested separately.
+
+=== modern-ui.test.js  ===
+PASS UI CONTRACT public/auth/login.html
+PASS UI CONTRACT public/auth/register.html
+PASS UI CONTRACT public/index.html
+PASS UI CONTRACT public/student/course.html
+PASS UI CONTRACT public/student/exercise.html
+PASS UI CONTRACT public/student/index.html
+PASS UI CONTRACT public/student/lesson.html
+PASS UI CONTRACT public/student/progress.html
+PASS UI CONTRACT public/teacher/course.html
+PASS UI CONTRACT public/teacher/exercise-editor.html
+PASS UI CONTRACT public/teacher/index.html
+PASS UI CONTRACT public/teacher/lesson-editor.html
+PASS UI CONTRACT public/teacher/lesson-preview.html
+MODERN UI CONTRACT: 13/13 pages.
+SUITE RESULT: 15/15 test files passed. No live Groq requests.

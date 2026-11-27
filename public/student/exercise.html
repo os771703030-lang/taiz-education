@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>التدريب | منصة تعز التعليمية</title>
+<link href="/css/main.css" rel="stylesheet"/><link href="/css/student.css" rel="stylesheet"/>
+<link href="/css/student-exercise.css" rel="stylesheet"/><link href="/css/student-remedial.css" rel="stylesheet"/>
+<script defer="" src="/js/interactive-ui.js"></script><script defer="" src="/js/api.js"></script><script defer="" src="/js/session.js"></script><script defer="" src="/js/student-progress-store.js"></script><script defer="" src="/js/student-progress.js"></script><script defer="" src="/js/student-remedial.js"></script><script defer="" src="/js/student-results.js"></script><script defer="" src="/js/student-exercise.js"></script>
+<link href="/css/modern-ui.css" rel="stylesheet"/><script defer="True" src="/js/modern-ui.js"></script><link href="/css/interactive-ui.css" rel="stylesheet"/></head>
+<body data-view="student-exercise"><a class="ui-skip" href="#main-content">انتقل إلى المحتوى</a>
+<header class="site-header"><div class="student-wrap header-inner"><a class="brand" href="/student/"><span aria-hidden="true" class="brand-mark">ت</span> منصة تعز التعليمية</a><span class="tagline">بوابة الطالب</span></div></header>
+<main class="student-wrap student-main" data-role="student" id="main-content" tabindex="-1">
+<p id="session-status" role="status">جاري التحقق من تسجيل الدخول...</p>
+<button class="button secondary" hidden="" id="retry-session" type="button">إعادة المحاولة</button>
+<div hidden="" id="session-content">
+<div class="student-dashboard">
+<aside class="student-sidebar" id="student-sidebar">
+<div class="sidebar-head"><strong>بوابة الطالب</strong><button aria-controls="student-nav" aria-expanded="false" class="menu-toggle" id="menu-toggle" type="button">القائمة ☰</button></div>
+<nav aria-label="القائمة الرئيسية" id="student-nav">
+<a href="/student/">الرئيسية</a><a aria-current="true" href="/student/#courses-heading">مقرراتي</a>
+<a href="/student/progress.html">تقدمي</a>
+<a href="/student/#account">حسابي</a><button id="logout" type="button">تسجيل الخروج</button>
+</nav>
+<p class="message" hidden="" id="logout-message" role="status"></p>
+</aside>
+<div class="student-workspace">
+<section class="panel student-account-strip"><strong id="user-name"></strong><span class="muted small" id="user-details"></span></section>
+<div class="student-section-head"><a class="button secondary" href="/student/#courses-heading" id="back-lesson">العودة إلى مقرراتي</a></div>
+<section aria-busy="false" id="exercise-region">
+<p aria-live="polite" class="muted" id="training-status" role="status">جاري تحميل التدريب...</p>
+<button class="button secondary" hidden="" id="retry-training" type="button">إعادة المحاولة</button>
+<div hidden="" id="training-content">
+<section class="student-welcome"><p class="eyebrow" id="training-lesson"></p><h1 id="training-title"></h1></section>
+<section class="panel training-progress" id="training-progress-panel"><div class="student-section-head"><h2>إنجاز التدريب</h2><strong id="training-percent">0%</strong></div><progress aria-label="الأسئلة المجاب عنها" id="training-progress" max="1" value="0"></progress><p aria-live="polite" class="muted" id="training-count" role="status"></p><nav aria-label="التنقل بين الأسئلة" class="question-numbers" id="question-numbers"></nav><p class="muted small">✓ تمت الإجابة · الأرقام دون علامة: لم تتم الإجابة بعد</p></section>
+<section class="panel training-card" hidden="" id="quiz-view"><div class="student-section-head"><p class="eyebrow" id="question-position"></p><span class="muted small" id="question-type"></span></div><h2 id="question-text" tabindex="-1"></h2><fieldset class="question-options" id="question-options"><legend class="muted small">اختر إجابة واحدة</legend><div id="option-list"></div></fieldset><div class="student-section-head"><p aria-live="polite" class="muted small" id="choice-status" role="status"></p><button class="button secondary" hidden="" id="clear-choice" type="button">إلغاء الاختيار</button></div><div class="training-nav"><button class="button secondary" id="prev-question" type="button">السابق</button><button class="button primary" id="next-question" type="button">التالي</button></div><button class="button secondary" id="review-answers" type="button">مراجعة جميع الأسئلة</button></section>
+<section class="panel training-card" hidden="" id="review-view"><h2 id="review-title" tabindex="-1">مراجعة الإجابات</h2><div class="review-list" id="review-list"></div><p class="muted" id="review-note" role="status"></p><button class="button primary" id="prepare-answers" type="button">إرسال الإجابات للتصحيح</button><p class="message" hidden="" id="submit-status" role="status"></p><button class="button secondary" hidden="" id="reload-training" type="button">تحميل أحدث إصدار</button><button class="button secondary" id="return-quiz" type="button">العودة إلى الأسئلة</button></section>
+<section class="panel training-card" hidden="" id="results-view">
+<h2 id="results-title" tabindex="-1">نتيجة التدريب</h2>
+<div class="result-summary"><div class="result-chart"><svg aria-label="النتيجة" role="img" viewbox="0 0 120 120"><circle cx="60" cy="60" fill="none" r="48" stroke="#fee2e2" stroke-width="10"></circle><circle cx="60" cy="60" fill="none" id="result-ring" pathlength="100" r="48" stroke="#0d9488" stroke-dasharray="0 100" stroke-width="10" transform="rotate(-90 60 60)"></circle></svg><strong id="result-percent"></strong></div><h3>أكملت التدريب</h3><p class="muted">راجع إجاباتك لتتعرف على المفاهيم التي تحتاج إلى مزيد من التدريب.</p></div>
+<div class="result-stats"><div><strong id="result-total"></strong>الأسئلة</div><div><strong class="good" id="result-correct"></strong>الصحيحة</div><div><strong class="bad" id="result-incorrect"></strong>الخاطئة</div></div>
+<div class="student-section-head"><h2>مراجعة الإجابات</h2><label for="result-filter">عرض <select id="result-filter"><option value="all">جميع الإجابات</option><option value="wrong">الخاطئة</option><option value="correct">الصحيحة</option></select></label></div>
+<div class="review-list" id="result-list"></div>
+<p class="message" hidden="" id="restart-status" role="status"></p>
+<p class="muted small" hidden="" id="local-save-status" role="status"></p><div class="training-nav"><a class="button secondary" href="/student/" id="result-back">العودة إلى الدرس</a><button class="button primary" id="restart-training" type="button">إعادة التدريب</button></div>
+</section>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<footer class="site-footer">منصة تعز التعليمية · النموذج الأولي MVP</footer>
+</body></html>
